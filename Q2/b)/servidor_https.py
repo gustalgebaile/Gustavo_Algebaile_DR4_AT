@@ -1,14 +1,12 @@
 from http.server import HTTPServer, BaseHTTPRequestHandler
 import ssl
 
-
 class SimpleHTTPRequestHandler(BaseHTTPRequestHandler):
     def do_GET(self):
         self.send_response(200)
         self.send_header("Content-Type", "text/plain; charset=utf-8")
         self.end_headers()
-        self.wfile.write("Olá, turma! Conexão HTTPS estabelecida.".encode("utf-8"))
-
+        self.wfile.write("Olá, LP! Conexão HTTPS estabelecida.".encode("utf-8"))
 
 if __name__ == "__main__":
     HOST, PORTA = "0.0.0.0", 4443
@@ -19,11 +17,9 @@ if __name__ == "__main__":
 
     https_server.socket = context.wrap_socket(https_server.socket, server_side=True)
     print(f"Servidor HTTPS rodando em https://{HOST}:{PORTA} ...")
-    print("Pressione Ctrl+C para encerrar o servidor")
     try:
         https_server.serve_forever()
     except KeyboardInterrupt:
         print("\nEncerrando o servidor HTTPS...")
     finally:
         https_server.server_close()
-        print("Servidor encerrado com segurança.")

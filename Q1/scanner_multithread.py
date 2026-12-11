@@ -8,7 +8,6 @@ SUBREDE = "192.168.0.0/24"
 PORTAS = [20, 21, 22, 23, 25, 56, 80, 110, 443]
 TIMEOUT_PORTA = 0.5
 
-
 def host_ativo(ip):
     resultado = subprocess.run(
         ["ping", "-c", "1", "-W", "1", ip],
@@ -16,7 +15,6 @@ def host_ativo(ip):
         stderr=subprocess.DEVNULL
     )
     return resultado.returncode == 0
-
 
 def escanear_portas(ip):
     portas_abertas = []
@@ -27,22 +25,17 @@ def escanear_portas(ip):
                 portas_abertas.append(porta)
     return portas_abertas
 
-
 def verificar_host(ip, resultados, lock):
     if host_ativo(ip):
         abertas = escanear_portas(ip)
         with lock:
             resultados.append((ip, abertas))
-
-
 def main():
     rede = ipaddress.ip_network(SUBREDE, strict=False)
     threads = []
     resultados = []
     lock = threading.Lock()
-
     inicio = time.perf_counter()
-
     for ip_obj in rede.hosts():
         ip = str(ip_obj)
         thread = threading.Thread(target=verificar_host, args=(ip, resultados, lock))
@@ -51,14 +44,10 @@ def main():
 
     for thread in threads:
         thread.join()
-
     fim = time.perf_counter()
-
     for ip, abertas in resultados:
         print(f"Host ativo: {ip} | Portas abertas: {abertas}")
 
     print(f"\n[Multithread] Tempo total: {fim - inicio:.2f} segundos")
-
-
 if __name__ == "__main__":
     main()
