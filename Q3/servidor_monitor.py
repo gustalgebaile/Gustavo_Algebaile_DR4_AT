@@ -1,4 +1,3 @@
-# Servidor TCP de monitoramento com psutil e JSON
 import socket, json, time, datetime, psutil
 from struct import pack, unpack
 

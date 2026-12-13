@@ -1,4 +1,3 @@
-# Cliente TCP de monitoramento com menu e JSON
 import socket, json
 from struct import pack, unpack
 
@@ -39,7 +38,6 @@ def exibir_resposta(resp):
         return
 
     dados = resp["dados"]
-    # Para a lista completa de processos, mostra resumido em colunas
     if "processos" in dados:
         print(f"\nTotal de processos: {dados['total']}")
         for p in dados["processos"][:25]:
