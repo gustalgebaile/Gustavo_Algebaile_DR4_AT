@@ -6,7 +6,6 @@ PORTA = 9500
 
 def enviar_json(conn, dados):
     payload = json.dumps(dados, ensure_ascii=False).encode("utf-8")
-    # Envia o tamanho nos 4 primeiros bytes (!I) + corpo em JSON
     frame = pack("!I", len(payload)) + payload
     conn.sendall(frame)
 
